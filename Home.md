@@ -8,7 +8,10 @@ Welcome to the official wiki for **Kora Charts**, a modern, high-performance, an
 
 * **9 Chart Types Supported:** Line Chart, Vertical Bar Chart, Horizontal Bar Chart, Donut/Pie Chart, Stacked Bar Chart, Financial Candlestick Chart, Radar/Spider Web Chart, Combined Chart (Line + Bar), and Bubble Scatter Plot.
 * **Full Hybrid Support:** Available for both **Jetpack Compose** (`rl04x-kora-compose`) and traditional **Android XML Views** (`rl04x-kora-views`).
-* **Mathematical Axis Scaling (*Nice Numbers*):** Built-in `AxisTickCalculator` engine generating clean, human-readable tick intervals ($1, 2, 5, 10, 20, 50, 100, \dots$).
+* **Mathematical Axis Scaling (*Nice Numbers*):** Built-in `AxisTickCalculator` engine generating clean, human-readable tick intervals ($1, 2, 5, 10, 20, 50, 100, \dots$) with zero empty canvas space (`capNiceTicksAtMax = true`).
+* **Multi-Line Tooltips (`\n`):** Full support for newline-separated tooltip text rendered on top of the Canvas stack with perfect vertical centering.
+* **Tap-to-Toggle Dismiss:** Tapping an active entry a second time (or tapping outside) immediately hides the tooltip card.
+* **Multi-Row Flow Legend:** Stacked Bar and multi-series charts automatically wrap legend items into multiple rows to fit any number of segments.
 * **2D Interactive Gestures:** Native multi-touch 2D Zoom & Pan gestures for independent X and Y axis exploration.
 * **Touch Scrubbing & Inspection:** Continuous drag gesture with crosshair overlay lines and real-time floating tooltips.
 * **Key Value Indicators:** Automatic floating badges for **Maximum** and **Minimum** values (`▲ Max`, `▼ Min`), plus a dashed **Average** line.

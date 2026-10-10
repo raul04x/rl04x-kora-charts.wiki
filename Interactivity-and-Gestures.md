@@ -4,14 +4,13 @@ Kora Charts is built to deliver a smooth, responsive touch interaction experienc
 
 ---
 
-## 🔍 1. Continuous Touch Scrubbing & Inspection
+## 🔍 1. Continuous Touch Scrubbing & Tap-to-Toggle Dismiss
 
-When a user drags a finger across the chart canvas:
-1. Touch coordinates $(X, Y)$ are continuously tracked (`detectDragGestures`).
-2. The engine computes the nearest entry point (`engine.nearestEntry`).
-3. Crosshair highlight lines with dashed indicator markers are rendered on the canvas.
-4. A floating tooltip card displays detailed metrics for the selected entry.
-5. The selection callback `onPointSelected` or `onBarSelected` is triggered in real-time.
+When a user interacts with a chart canvas:
+1. **Tap to Select:** Tapping any bar, point, or sector selects the item, draws crosshairs, and displays the floating tooltip badge.
+2. **Tap-to-Toggle Dismiss:** Tapping the active selected entry a second time (or tapping outside) immediately closes the tooltip and deselects the item.
+3. **Multi-Line `\n` Tooltip Support:** Labels containing newlines `\n` (e.g. `"Toys\nSales: €95k\nTarget: €80k"`) are parsed and rendered as multi-line cards with perfect vertical centering.
+4. **Top Canvas Layering:** Tooltip badges are rendered at the absolute front of the Canvas stack, ensuring they are never covered by grid lines or bars.
 
 ### Jetpack Compose Callback Example:
 ```kotlin

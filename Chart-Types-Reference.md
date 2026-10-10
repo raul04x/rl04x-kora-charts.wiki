@@ -7,7 +7,7 @@ This page details the required data structures and models used to feed each of t
 ## 📌 Core Data Models
 
 ### 1. `Entry` (Standard X, Y Point)
-Used across **Line**, **Bar**, **Horizontal Bar**, **Donut/Pie**, and **Combined** charts.
+Used across **Line**, **Bar**, **Horizontal Bar**, **Donut/Pie**, and **Combined** charts. Supports multi-line tooltips via `\n` in `label`.
 
 ```kotlin
 data class Entry(
@@ -60,27 +60,31 @@ KoraCandlestickChart(
 ---
 
 ### 2. Stacked Bar Chart (`StackedBarEntry`)
-Each entry contains a list of segment values (`values`) and matching colors (`colors`).
+Each entry contains a list of segment values (`values`), matching segment colors (`colors`), and optional segment labels (`segmentLabels`).
 
 ```kotlin
+val segmentLabels = listOf("Direct Sales", "Online Store", "Retail Partners")
+
 val stackedEntries = listOf(
     StackedBarEntry(
         x = 1f,
         values = listOf(400f, 300f, 200f),
         colors = listOf("#10B981".toColorInt(), "#F59E0B".toColorInt(), "#EF4444".toColorInt()),
-        label = "Q1"
+        label = "Q1",
+        segmentLabels = segmentLabels
     ),
     StackedBarEntry(
         x = 2f,
         values = listOf(500f, 250f, 350f),
         colors = listOf("#10B981".toColorInt(), "#F59E0B".toColorInt(), "#EF4444".toColorInt()),
-        label = "Q2"
+        label = "Q2",
+        segmentLabels = segmentLabels
     )
 )
 
 KoraStackedBarChart(
     entries = stackedEntries,
-    config = ChartConfig(style = KoraChartStyle.dark())
+    config = ChartConfig(style = KoraChartStyle.dark(), showLegend = true)
 )
 ```
 
@@ -128,15 +132,15 @@ KoraBubbleChart(
 
 ---
 
-### 5. Donut/Pie Chart with Auto WCAG Contrast
-Kora Charts automatically calculates the relative luminance (**Google WCAG 2.1**) of each slice background color to dynamically set label text to white or black for optimal contrast.
+### 5. Donut/Pie Chart with Multi-Line Tooltips
+Supports multi-line tooltips using `\n` in `entry.label`. Automatically calculates relative luminance (**Google WCAG 2.1**) for contrast.
 
 ```kotlin
 val pieDataset = Dataset(
     entries = listOf(
-        Entry(1f, 52f, "Chrome", color = "#F59E0B".toColorInt()), // Bright yellow slice -> Auto dark text
-        Entry(2f, 24f, "Safari", color = "#3B82F6".toColorInt()), // Blue slice -> Auto white text
-        Entry(3f, 14f, "Firefox", color = "#8B5CF6".toColorInt())
+        Entry(1f, 45f, "Chrome\n45% Share\nUsers: 1.2B", color = "#F59E0B".toColorInt()),
+        Entry(2f, 22f, "Safari\n22% Share\nUsers: 600M", color = "#3B82F6".toColorInt()),
+        Entry(3f, 12f, "Firefox\n12% Share\nUsers: 300M", color = "#8B5CF6".toColorInt())
     )
 )
 

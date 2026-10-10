@@ -1,12 +1,12 @@
 # 🛠️ Configuration & Styling
 
-All visual and functional customization in Kora Charts is driven by two immutable configuration models: **`ChartConfig`** (functional options and data formatting) and **`KoraChartStyle`** (color scheme and themes).
+All visual and functional customization in Kora Charts is driven by two immutable configuration models: **`ChartConfig`** (functional options, tooltips, and data formatting) and **`KoraChartStyle`** (color scheme and theme presets).
 
 ---
 
 ## ⚙️ 1. `ChartConfig` Model
 
-`ChartConfig` controls interactive elements, formatters, reference lines, target zones, and axis behavior.
+`ChartConfig` controls interactive elements, formatters, reference lines, target zones, tooltip styling, and axis behavior.
 
 | Property | Type | Default Value | Description |
 | :--- | :--- | :--- | :--- |
@@ -16,6 +16,11 @@ All visual and functional customization in Kora Charts is driven by two immutabl
 | `showAxes` | `Boolean` | `true` | Shows X and Y axis lines. |
 | `showLegend` | `Boolean` | `true` | Shows dataset legend labels. |
 | `showTooltip` | `Boolean` | `true` | Displays floating card tooltip on point selection. |
+| `showTooltipBorder` | `Boolean` | `true` | Renders a border line around the tooltip card. Set `false` for flat background. |
+| `tooltipCornerRadiusDp` | `Float` | `8f` | Corner radius in DP for tooltip card overlays. |
+| `tooltipPaddingXDp` | `Float` | `8f` | Horizontal inner padding in DP for tooltip cards. |
+| `tooltipPaddingYDp` | `Float` | `4f` | Vertical inner padding in DP for tooltip cards. |
+| `capNiceTicksAtMax` | `Boolean` | `true` | Caps upper Y-axis tick bound at data max to eliminate empty canvas space. |
 | `animationDuration` | `Long` | `600L` | Entry animation duration in milliseconds. |
 | `paddingDp` | `Float` | `16f` | Inner canvas padding in DP. |
 | `showAxisLabels` | `Boolean` | `true` | Shows or hides numerical/text axis labels. |
@@ -58,8 +63,8 @@ A bright, clean theme with pure white card backgrounds, subtle grid lines, and h
 val config = ChartConfig(style = KoraChartStyle.light())
 ```
 
-### 🎨 Custom Theme
-You can instantiate `KoraChartStyle` directly by supplying custom HEX color integers:
+### 🎨 Custom Theme Configuration
+You can instantiate `KoraChartStyle` directly to customize tooltip colors, borders, and crosshairs across all charts:
 
 ```kotlin
 val customStyle = KoraChartStyle(
@@ -69,8 +74,18 @@ val customStyle = KoraChartStyle(
     axisColor = Color.parseColor("#3F3F46"),
     labelTextColor = Color.parseColor("#A1A1AA"),
     titleTextColor = Color.parseColor("#FAFAFA"),
-    tooltipBackgroundColor = Color.parseColor("#27272A"),
-    highlightLineColor = Color.parseColor("#F43F5E")
+    tooltipBackgroundColor = Color.parseColor("#1E1B4B"),
+    tooltipBorderColor = Color.parseColor("#818CF8"),
+    tooltipTextColor = Color.WHITE,
+    highlightLineColor = Color.parseColor("#818CF8")
+)
+
+val config = ChartConfig(
+    style = customStyle,
+    showTooltipBorder = true,
+    tooltipCornerRadiusDp = 10f,
+    tooltipPaddingXDp = 10f,
+    tooltipPaddingYDp = 6f
 )
 ```
 
