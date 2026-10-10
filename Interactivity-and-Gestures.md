@@ -9,8 +9,9 @@ Kora Charts is built to deliver a smooth, responsive touch interaction experienc
 When a user interacts with a chart canvas:
 1. **Tap to Select:** Tapping any bar, point, or sector selects the item, draws crosshairs, and displays the floating tooltip badge.
 2. **Tap-to-Toggle Dismiss:** Tapping the active selected entry a second time (or tapping outside) immediately closes the tooltip and deselects the item.
-3. **Multi-Line `\n` Tooltip Support:** Labels containing newlines `\n` (e.g. `"Toys\nSales: €95k\nTarget: €80k"`) are parsed and rendered as multi-line cards with perfect vertical centering.
-4. **Top Canvas Layering:** Tooltip badges are rendered at the absolute front of the Canvas stack, ensuring they are never covered by grid lines or bars.
+3. **Left-Aligned Multi-Line `\n` Tooltips:** Labels containing newlines `\n` (e.g. `"Q1\nNorth America: $25k\nEurope: $35k\nTotal: $60k"`) are parsed and rendered left-aligned with equal padding for clean readability.
+4. **Stacked Bar Segment Breakdown:** Tapping a Stacked Bar column displays a complete multi-line card detailing every individual segment series label, value, and column sum.
+5. **Top Canvas Layering:** Tooltip badges are rendered at the absolute front of the Canvas stack, ensuring they are never covered by grid lines or bars.
 
 ### Jetpack Compose Callback Example:
 ```kotlin
@@ -48,13 +49,19 @@ val config = ChartConfig(
 
 ---
 
-## ♿ 3. TalkBack Accessibility
+## ♿ 3. TalkBack & Accessibility Support
 
-To ensure visually impaired users can interpret chart data, Kora Charts integrates structured accessibility semantics into Jetpack Compose via the `semantics` API:
+To ensure visually impaired users can interpret chart data seamlessly across all platforms:
+
+### Jetpack Compose (`rl04x-kora-compose`):
+All 9 chart composables (`KoraLineChart`, `KoraBarChart`, `KoraPieChart`, `KoraStackedBarChart`, `KoraHorizontalBarChart`, `KoraCandlestickChart`, `KoraBubbleChart`, `KoraRadarChart`, `KoraCombinedChart`) automatically configure Compose accessibility semantics using `contentDescription` and `role = Role.Image`:
 
 ```kotlin
-// Automatic internal semantics summary generation:
-val semanticsSummary = "Line chart with 12 points. Minimum 120, Maximum 1750."
+// Generated internal semantics summary:
+"Line chart with 12 points. Minimum 120.0, Maximum 1750.0."
 ```
 
-When TalkBack is enabled and a chart is focused, the device reads aloud the total data point count and the minimum/maximum value range automatically.
+When TalkBack is enabled and a user focuses on any chart, the screen reader announces the chart type, item count, and data value bounds automatically.
+
+### Android Views (`rl04x-kora-views`):
+`KoraBarChartView`, `KoraLineChartView`, and other XML View wrappers automatically update their `contentDescription` property whenever `setData()` or point selection changes, providing equivalent TalkBack screen reader support in traditional View hierarchies.

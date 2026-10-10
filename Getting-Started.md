@@ -28,13 +28,13 @@ Add the required dependencies to your `app/build.gradle.kts` file:
 ```kotlin
 dependencies {
     // 1. Core Module (Required: Data models and rendering engine)
-    implementation("com.github.raul04x.rl04x-kora-charts:rl04x-kora-core:1.0.0-alpha03")
+    implementation("com.github.raul04x.rl04x-kora-charts:rl04x-kora-core:1.0.0-beta01")
 
     // 2. Jetpack Compose Module (If using Jetpack Compose)
-    implementation("com.github.raul04x.rl04x-kora-charts:rl04x-kora-compose:1.0.0-alpha03")
+    implementation("com.github.raul04x.rl04x-kora-charts:rl04x-kora-compose:1.0.0-beta01")
 
     // 3. Android Views Module (If using traditional XML layouts)
-    implementation("com.github.raul04x.rl04x-kora-charts:rl04x-kora-views:1.0.0-alpha03")
+    implementation("com.github.raul04x.rl04x-kora-charts:rl04x-kora-views:1.0.0-beta01")
 }
 ```
 

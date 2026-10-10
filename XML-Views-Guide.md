@@ -124,6 +124,13 @@ class MainActivity : AppCompatActivity() {
         lineChartView.onPointSelectedListener = { x, y ->
             println("Point tapped: X=$x, Y=$y")
         }
+
+        // 6. Pie Chart View listener & hole radius
+        val pieChartView = findViewById<com.rl04x.koracharts.views.KoraPieChartView>(R.id.pieChartView)
+        pieChartView.setHoleRadius(0.55f) // Donut mode (0.55f) or Pie mode (0f)
+        pieChartView.onSliceSelectedListener = { entry ->
+            println("Sector tapped: ${entry.label} = ${entry.y}")
+        }
     }
 }
 ```

@@ -43,21 +43,21 @@ All visual and functional customization in Kora Charts is driven by two immutabl
 Kora Charts includes 3 built-in preset themes:
 
 ### 🌙 `KoraChartStyle.dark()` (Obsidian Midnight)
-An elegant dark theme featuring slate navy backgrounds (`#0F172A`) and electric cyan accents (`#38BDF8`).
+An elegant dark theme featuring slate navy backgrounds (`#0F172A`), electric cyan accents (`#38BDF8`), and 85% translucent glass tooltips (`#D91E293B`).
 
 ```kotlin
 val config = ChartConfig(style = KoraChartStyle.dark())
 ```
 
 ### 🖤 `KoraChartStyle.oledDark()` (Pitch Black)
-Designed specifically for AMOLED/OLED displays using deep dark backgrounds (`#12131C`) to maximize battery savings.
+Designed specifically for AMOLED/OLED displays using deep dark backgrounds (`#12131C`) and 85% translucent tooltips (`#D91A1B26`) to maximize battery savings.
 
 ```kotlin
 val config = ChartConfig(style = KoraChartStyle.oledDark())
 ```
 
 ### ☀️ `KoraChartStyle.light()` (Clean Light Mode)
-A bright, clean theme with pure white card backgrounds, subtle grid lines, and high contrast.
+A bright, clean theme with pure white card backgrounds, subtle grid lines, high contrast, and 90% translucent dark tooltips (`#E60F172A`).
 
 ```kotlin
 val config = ChartConfig(style = KoraChartStyle.light())
