@@ -132,15 +132,15 @@ KoraBubbleChart(
 
 ---
 
-### 5. Donut/Pie Chart with Multi-Line Tooltips
-Supports multi-line tooltips using `\n` in `entry.label`. Automatically calculates relative luminance (**Google WCAG 2.1**) for contrast.
+### 5. Donut/Pie Callouts and Selection Tooltip
+Pie and donut charts show the category and percentage in compact callouts for small slices; the category is shortened with an ellipsis as needed to keep the percentage visible. Tap a slice to display its full category name, formatted value, and percentage in the tooltip. Touch detection uses the same layout as rendering, including legend space, chart margins, the donut hole, and the selected-slice offset. Automatically calculates relative luminance (**Google WCAG 2.1**) for contrast.
 
 ```kotlin
 val pieDataset = Dataset(
     entries = listOf(
-        Entry(1f, 45f, "Chrome\n45% Share\nUsers: 1.2B", color = "#F59E0B".toColorInt()),
-        Entry(2f, 22f, "Safari\n22% Share\nUsers: 600M", color = "#3B82F6".toColorInt()),
-        Entry(3f, 12f, "Firefox\n12% Share\nUsers: 300M", color = "#8B5CF6".toColorInt())
+        Entry(1f, 45f, "Chrome", color = "#F59E0B".toColorInt()),
+        Entry(2f, 22f, "Safari", color = "#3B82F6".toColorInt()),
+        Entry(3f, 12f, "Firefox", color = "#8B5CF6".toColorInt())
     )
 )
 

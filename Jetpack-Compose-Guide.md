@@ -95,9 +95,17 @@ KoraPieChart(
     modifier = Modifier.height(240.dp),
     onSliceSelected = { entry ->
         Log.d("Pie", "Slice tapped: ${entry.label} -> ${entry.y}")
+    },
+    onSliceSelectionChanged = { entry ->
+        // Entry is null when the selected slice is dismissed.
+        entry?.let { selected ->
+            Log.d("Pie", "Selected: ${selected.label} -> ${selected.y}")
+        }
     }
 )
 ```
+
+Small-slice callouts show the category and percentage only. Selecting a slice displays its full category name, formatted value, and percentage in the chart tooltip. Use `onSliceSelectionChanged` when the surrounding UI also needs to update on selection and deselection; `onSliceSelected` remains available for selection-only events.
 
 ---
 

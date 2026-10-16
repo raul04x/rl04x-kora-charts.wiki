@@ -28,13 +28,13 @@ Add the required dependencies to your `app/build.gradle.kts` file:
 ```kotlin
 dependencies {
     // 1. Core Module (Required: Data models and rendering engine)
-    implementation("com.github.raul04x.rl04x-kora-charts:rl04x-kora-core:1.0.0")
+    implementation("com.github.raul04x.rl04x-kora-charts:rl04x-kora-core:1.0.1")
 
     // 2. Jetpack Compose Module (If using Jetpack Compose)
-    implementation("com.github.raul04x.rl04x-kora-compose:1.0.0")
+    implementation("com.github.raul04x.rl04x-kora-compose:1.0.1")
 
     // 3. Android Views Module (If using traditional XML layouts)
-    implementation("com.github.raul04x.rl04x-kora-views:1.0.0")
+    implementation("com.github.raul04x.rl04x-kora-views:1.0.1")
 }
 ```
 
@@ -42,7 +42,8 @@ dependencies {
 
 ## ⚡ 3. Quick Start Example (Jetpack Compose)
 
-Here is a basic example rendering a smooth Line Chart wrapped inside a container card using dark theme:
+Here is a basic example rendering a smooth Line Chart wrapped inside a container card using dark
+theme:
 
 ```kotlin
 import androidx.compose.foundation.layout.*
@@ -103,31 +104,25 @@ fun QuickStartChartExample() {
 If you are working with traditional XML layouts and Kotlin/Java:
 
 ### XML Layout (`res/layout/activity_main.xml`):
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <com.rl04x.koracharts.views.KoraChartCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_margin="16dp"
-    app:kora_cardTitle="Sales Summary"
-    app:kora_cardSubtitle="First Half ($)"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:layout_margin="16dp"
+    app:kora_cardTitle="Sales Summary" app:kora_cardSubtitle="First Half ($)"
     app:kora_cardBadgeText="+18.5%">
 
-    <com.rl04x.koracharts.views.KoraLineChartView
-        android:id="@+id/lineChartView"
-        android:layout_width="match_parent"
-        android:layout_height="220dp"
-        app:kora_showGrid="true"
-        app:kora_showAxes="true"
-        app:kora_isCurved="true"
-        app:kora_gradientFill="true" />
+    <com.rl04x.koracharts.views.KoraLineChartView android:id="@+id/lineChartView"
+        android:layout_width="match_parent" android:layout_height="220dp" app:kora_showGrid="true"
+        app:kora_showAxes="true" app:kora_isCurved="true" app:kora_gradientFill="true" />
 
 </com.rl04x.koracharts.views.KoraChartCardView>
 ```
 
 ### Kotlin Code (`MainActivity.kt`):
+
 ```kotlin
 val lineChartView = findViewById<KoraLineChartView>(R.id.lineChartView)
 
@@ -151,4 +146,5 @@ lineChartView.setData(listOf(dataset))
 
 * Explore the **[Jetpack Compose Guide](Jetpack-Compose-Guide)** to see all 9 chart composables.
 * Check the **[Android XML Views Guide](XML-Views-Guide)** for XML attributes and View APIs.
-* Learn how to customize colors, axes, and target bands in **[Configuration & Styling](Configuration-and-Styling)**.
+* Learn how to customize colors, axes, and target bands in
+  **[Configuration & Styling](Configuration-and-Styling)**.

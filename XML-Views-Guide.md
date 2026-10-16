@@ -131,6 +131,12 @@ class MainActivity : AppCompatActivity() {
         pieChartView.onSliceSelectedListener = { entry ->
             println("Sector tapped: ${entry.label} = ${entry.y}")
         }
+        pieChartView.onSliceSelectionChangedListener = { entry ->
+            // Update surrounding UI for both selection and deselection (null).
+            println(entry?.let { "Selected: ${it.label} = ${it.y}" } ?: "Selection cleared")
+        }
     }
 }
 ```
+
+Small-slice callouts display only the category and percentage, shortening the category if needed to fit. When selected, a slice shows its full category name, formatted value, and percentage in the tooltip. `onSliceSelectionChangedListener` receives `null` when the selected slice is dismissed; `onSliceSelectedListener` continues to report selection events only.

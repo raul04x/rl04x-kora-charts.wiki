@@ -13,6 +13,25 @@ When a user interacts with a chart canvas:
 4. **Stacked Bar Segment Breakdown:** Tapping a Stacked Bar column displays a complete multi-line card detailing every individual segment series label, value, and column sum.
 5. **Top Canvas Layering:** Tooltip badges are rendered at the absolute front of the Canvas stack, ensuring they are never covered by grid lines or bars.
 
+### Pie and Donut Slice Details
+
+Small pie/donut slices use compact callouts containing only the category name and percentage; long names are shortened with an ellipsis while preserving the percentage. Selecting a slice displays the full category name, formatted value, and percentage in the tooltip. Both integrations provide a callback for selection changes, including deselection:
+
+Pie slice hit testing uses the same geometry as drawing. Selection respects the chart's padding and legend space, distinguishes the donut hole from the ring, and follows the small offset applied to a selected slice. This keeps taps aligned with the visible slice in both Compose and Android Views.
+
+```kotlin
+// Compose
+KoraPieChart(
+    datasets = pieData,
+    onSliceSelectionChanged = { entry -> selectedEntry = entry }
+)
+
+// Android Views
+pieChartView.onSliceSelectionChangedListener = { entry ->
+    selectedEntry = entry // null when the selection is cleared
+}
+```
+
 ### Jetpack Compose Callback Example:
 ```kotlin
 KoraLineChart(
