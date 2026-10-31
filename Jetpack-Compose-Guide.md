@@ -1,6 +1,7 @@
 # ⚡ Jetpack Compose Guide
 
-The `rl04x-kora-compose` module provides native Jetpack Compose components optimized for smooth 60/120 FPS rendering and full Android Studio `@Preview` support.
+The `rl04x-kora-compose` module provides native Jetpack Compose components that integrate with
+Android Studio `@Preview`.
 
 ---
 

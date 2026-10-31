@@ -23,17 +23,30 @@ The `rl04x-kora-views` module provides native Android `View` classes for develop
 
 ## 🎨 Customizable XML Attributes
 
-You can configure chart appearance directly from your XML layout files (`res/layout/`) using the `app:` namespace:
+You can configure chart appearance directly from your XML layout files (`res/layout/`) using the
+`app:` namespace. Supported attributes vary by view; attributes not listed for a view are not
+parsed by that view.
 
-### View Attributes (`KoraLineChartView`, `KoraBarChartView`, etc.):
-* `app:kora_showGrid="true|false"`: Shows or hides horizontal grid lines (Default: `true`).
-* `app:kora_showAxes="true|false"`: Shows or hides X and Y axis lines (Default: `true`).
-* `app:kora_showLegend="true|false"`: Shows or hides dataset legend labels (Default: `true`).
-* `app:kora_showAxisLabels="true|false"`: Shows or hides axis numerical/text labels (Default: `true`).
-* `app:kora_isCurved="true|false"`: Enables smooth Bézier curves on line charts (Default: `false`).
-* `app:kora_gradientFill="true|false"`: Enables gradient fill underneath line curves (Default: `false`).
-* `app:kora_enableZoom="true|false"`: Enables pinch-to-zoom multi-touch gestures (Default: `false`).
-* `app:kora_animationDuration="600"`: Initial entry animation duration in milliseconds (Default: `600`).
+| View | Supported chart attributes |
+| :--- | :--- |
+| `KoraLineChartView` | `kora_showGrid`, `kora_showAxes`, `kora_showLegend`, `kora_showAxisLabels`, `kora_isCurved`, `kora_gradientFill`, `kora_enableZoom`, `kora_animationDuration` |
+| `KoraBarChartView` | `kora_showGrid`, `kora_showAxes`, `kora_showAxisLabels`, `kora_enableZoom`, `kora_animationDuration` |
+| `KoraHorizontalBarChartView` | `kora_showAxisLabels`, `kora_enableZoom`, `kora_animationDuration` |
+| `KoraPieChartView` | `kora_showAxisLabels`, `kora_animationDuration` |
+| `KoraStackedBarChartView` | `kora_showGrid`, `kora_showAxisLabels`, `kora_enableZoom`, `kora_animationDuration` |
+| `KoraCandlestickChartView` | `kora_showGrid`, `kora_showAxisLabels`, `kora_enableZoom`, `kora_animationDuration` |
+| `KoraRadarChartView` | `kora_animationDuration` |
+| `KoraCombinedChartView` | `kora_showGrid`, `kora_showAxisLabels`, `kora_animationDuration` |
+| `KoraBubbleChartView` | `kora_showGrid`, `kora_showAxisLabels`, `kora_enableZoom`, `kora_animationDuration` |
+
+Boolean chart attributes accept `true` or `false`. `kora_showGrid`, `kora_showAxes`,
+`kora_showAxisLabels`, and `kora_showLegend` default to `true` where available; `kora_isCurved`,
+`kora_gradientFill`, and `kora_enableZoom` default to `false`. `kora_animationDuration` is in
+milliseconds and defaults to `600`. The `ChartConfig` model itself defaults `showLegend` to
+`false`; the line View XML constructor uses `true` unless overridden.
+
+XML attributes cover common options. Use `ChartConfig` in Kotlin for formatters, reference lines,
+target zones, themes, tooltip styling, and other advanced options.
 
 ### Card Container Attributes (`KoraChartCardView`):
 * `app:kora_cardTitle="Text"`: Main header title.

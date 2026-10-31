@@ -1,12 +1,13 @@
 # 🚀 Getting Started & Installation
 
-This guide explains how to add **Kora Charts** to your Android project using Gradle and JitPack.
+This guide explains how to add **Kora Charts** to your Android project using Gradle and Maven Central.
+The library modules support Android **minSdk 21**.
 
 ---
 
-## 📦 1. Configure the JitPack Repository
+## 📦 1. Configure Maven Central
 
-Add the JitPack repository to your `settings.gradle.kts` (or root `build.gradle`):
+Make sure Maven Central is listed in dependency resolution repositories in `settings.gradle.kts`:
 
 ```kotlin
 dependencyResolutionManagement {
@@ -14,7 +15,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("https://jitpack.io") }
     }
 }
 ```
@@ -23,18 +23,19 @@ dependencyResolutionManagement {
 
 ## 🛠️ 2. Add Gradle Dependencies
 
-Add the required dependencies to your `app/build.gradle.kts` file:
+Add the UI integration or integrations you need; Compose and Views can be used together. Each UI
+module depends on the core module, so adding it separately is optional:
 
 ```kotlin
 dependencies {
-    // 1. Core Module (Required: Data models and rendering engine)
-    implementation("com.github.raul04x.rl04x-kora-charts:rl04x-kora-core:1.0.1")
+    // Jetpack Compose
+    implementation("io.github.raul04x:rl04x-kora-compose:1.0.2")
 
-    // 2. Jetpack Compose Module (If using Jetpack Compose)
-    implementation("com.github.raul04x.rl04x-kora-compose:1.0.1")
+    // Traditional Android Views (add this as well if your app uses both integrations)
+    implementation("io.github.raul04x:rl04x-kora-views:1.0.2")
 
-    // 3. Android Views Module (If using traditional XML layouts)
-    implementation("com.github.raul04x.rl04x-kora-views:1.0.1")
+    // Optional when you need the core API without a UI integration
+    // implementation("io.github.raul04x:rl04x-kora-core:1.0.2")
 }
 ```
 
@@ -144,7 +145,7 @@ lineChartView.setData(listOf(dataset))
 
 ## ➡️ Next Steps
 
-* Explore the **[Jetpack Compose Guide](Jetpack-Compose-Guide)** to see all 9 chart composables.
+* Explore the **[Jetpack Compose Guide](Jetpack-Compose-Guide)** to see the chart composables.
 * Check the **[Android XML Views Guide](XML-Views-Guide)** for XML attributes and View APIs.
 * Learn how to customize colors, axes, and target bands in
   **[Configuration & Styling](Configuration-and-Styling)**.

@@ -31,11 +31,21 @@ data class Dataset(
     val pointRadius: Float = 2.5f,
     val showPoints: Boolean = true,
     val fillAlpha: Float = 0.15f,
+    val visible: Boolean = true,
     val isCurved: Boolean = true,
     val gradientFill: Boolean = false,
-    val useSecondaryAxis: Boolean = false
+    val gradientStartColor: Int? = null,
+    val gradientEndColor: Int? = null,
+    val useSecondaryAxis: Boolean = false,
+    val colors: List<Int>? = null,
+    val labelTextColor: Int? = null
 )
 ```
+
+For pie charts, `colors` supplies per-entry colors and `labelTextColor` overrides the slice label
+text color. `visible` can hide a series in charts that honor dataset visibility.
+`gradientStartColor` and `gradientEndColor` optionally override the line fill gradient colors.
+Set `useSecondaryAxis = true` to plot a supported dataset against the secondary Y axis.
 
 ---
 
@@ -60,7 +70,8 @@ KoraCandlestickChart(
 ---
 
 ### 2. Stacked Bar Chart (`StackedBarEntry`)
-Each entry contains a list of segment values (`values`), matching segment colors (`colors`), and optional segment labels (`segmentLabels`).
+Each entry contains segment values (`values`), matching segment colors (`colors`), and optional
+segment labels (`segmentLabels`).
 
 ```kotlin
 val segmentLabels = listOf("Direct Sales", "Online Store", "Retail Partners")

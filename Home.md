@@ -8,13 +8,13 @@ Welcome to the official wiki for **Kora Charts**, a modern, high-performance, an
 
 * **9 Chart Types Supported:** Line Chart, Vertical Bar Chart, Horizontal Bar Chart, Donut/Pie Chart, Stacked Bar Chart, Financial Candlestick Chart, Radar/Spider Web Chart, Combined Chart (Line + Bar), and Bubble Scatter Plot.
 * **Full Hybrid Support:** Available for both **Jetpack Compose** (`rl04x-kora-compose`) and traditional **Android XML Views** (`rl04x-kora-views`).
-* **Zero-Allocation Canvas Engine:** Refactored sub-renderers (`AxisGridRenderer`, `LegendRenderer`, `GlassTooltipRenderer`) with pre-allocated buffer recycling for zero Garbage Collection (GC) latency at 60/120 FPS.
+* **Shared Canvas Rendering:** The core renderer modules are used by both the Jetpack Compose and Android Views integrations.
 * **Robust Edge-Case Math:** Protection against zero-variance flat datasets ($y = \text{const}$), single-entry series, empty datasets, and negative value ranges.
 * **Mathematical Axis Scaling (*Nice Numbers*):** Built-in `AxisTickCalculator` engine generating clean, human-readable tick intervals ($1, 2, 5, 10, 20, 50, 100, \dots$) with zero empty canvas space (`capNiceTicksAtMax = true`).
 * **Multi-Line Tooltips (`\n`):** Full support for newline-separated tooltip text rendered on top of the Canvas stack with perfect vertical centering.
 * **Tap-to-Toggle Dismiss:** Tapping an active entry a second time (or tapping outside) immediately hides the tooltip card.
 * **Multi-Row Flow Legend:** Stacked Bar and multi-series charts automatically wrap legend items into multiple rows to fit any number of segments.
-* **2D Interactive Gestures:** Native multi-touch 2D Zoom & Pan gestures for independent X and Y axis exploration.
+* **2D Interactive Gestures:** Multi-touch Zoom & Pan for line, bar, horizontal bar, stacked bar, candlestick, and bubble charts.
 * **Touch Scrubbing & Inspection:** Continuous drag gesture with crosshair overlay lines and real-time floating tooltips.
 * **Key Value Indicators:** Automatic floating badges for **Maximum** and **Minimum** values (`▲ Max`, `▼ Min`), plus a dashed **Average** line.
 * **Reference Lines & Target Zones:** Dashed threshold lines (`ReferenceLine`) and translucent goal/alert bands (`TargetZone`).
@@ -29,7 +29,7 @@ Welcome to the official wiki for **Kora Charts**, a modern, high-performance, an
 
 | Section | Description |
 | :--- | :--- |
-| **[🚀 Getting Started](Getting-Started)** | Installation via JitPack, Gradle setup, and quick integration examples. |
+| **[🚀 Getting Started](Getting-Started)** | Installation via Maven Central, Gradle setup, and quick integration examples. |
 | **[⚡ Jetpack Compose Guide](Jetpack-Compose-Guide)** | Detailed usage guide for all Compose chart composables and `KoraChartCard`. |
 | **[🖼️ Android XML Views Guide](XML-Views-Guide)** | Integration into XML layouts, custom `app:kora_*` attributes, and Kotlin/Java APIs. |
 | **[🛠️ Configuration & Styling](Configuration-and-Styling)** | Complete reference for `ChartConfig`, `KoraChartStyle` theme presets, and axis formatting. |
@@ -51,6 +51,6 @@ flowchart TD
     CoreModule --> Canvas[Android Graphics Canvas Engine]
 ```
 
-1. **`rl04x-kora-core`**: Pure Kotlin core engine handling range calculations (`ChartEngine`), axis tick math (`AxisTickCalculator`), data models, and Canvas renderers.
+1. **`rl04x-kora-core`**: Kotlin engine handling range calculations (`ChartEngine`), axis tick math (`AxisTickCalculator`), data models, formatting, and Android Canvas renderers.
 2. **`rl04x-kora-compose`**: Native `Composable` components ready for modern Jetpack Compose UIs.
 3. **`rl04x-kora-views`**: Custom `View` classes for legacy Android projects and XML layout architectures.

@@ -50,21 +50,25 @@ KoraLineChart(
 
 ---
 
-## 🔍 2. 2D Multi-Touch Zoom & Pan
+## 🔍 2. Multi-Touch Zoom & Pan
 
-Kora Charts allows users to zoom in and scroll through large datasets smoothly.
+Line, vertical bar, horizontal bar, stacked bar, candlestick, and bubble charts support multi-touch
+Zoom & Pan. Set `enableZoom = true` to turn the gestures on; the default is `false`. Pie, radar, and
+combined charts do not currently implement these gestures.
 
 ### Enabling Zoom in `ChartConfig`:
 ```kotlin
 val config = ChartConfig(
     enableZoom = true,
     zoomScaleX = 1f, // Initial scale
-    zoomScaleY = 1f
+    zoomScaleY = 1f,
+    panOffsetX = 0f, // Initial horizontal offset
+    panOffsetY = 0f  // Initial vertical offset
 )
 ```
 
-* **Pinch-to-Zoom:** Scales the X and Y axes independently using multi-touch pinch gestures.
-* **Pan Dragging:** Scrolls through the visible canvas viewport when zoomed beyond `1.0x`.
+* **Pinch-to-Zoom:** Scales the chart using a multi-touch pinch gesture.
+* **Pan Dragging:** Moves through the visible chart area when zoomed beyond `1.0x`.
 
 ---
 
